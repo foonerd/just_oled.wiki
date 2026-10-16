@@ -1,6 +1,30 @@
 # Settings
 
-The plugin's page is under Settings, Plugins, Installed Plugins, Just OLED. Two sections in this release; the pages, the meter and the standby screen follow in the next.
+The plugin's page is under Settings, Plugins, Installed Plugins, Just OLED. Four sections, in the order of how often they are touched: the face, standby, the connection, the messages. A save in any section reaches the display within a couple of seconds; only a bus change asks for a restart.
+
+## Face
+
+What the display shows while music plays. Every face lays itself out for the panel it is on; the [[Screens]] page shows each on each panel class.
+
+| Setting | Values | What it does |
+| --- | --- | --- |
+| While playing, show | Spectrum and track (default); Stereo spectrum and track; Spectrum, left and right levels, and track; Left and right levels and track; Track only, larger; Spectrum only, full panel | **Spectrum** folds both channels into one row of bars, the louder side winning. **Stereo spectrum** draws the left channel rising from the middle line and the right hanging from it, band under band. **Spectrum with levels** puts the left and right level bars beside the spectrum (under it on a narrow panel). **Levels** shows the two level bars alone, the RMS filled and the peak a mark. **Track only** gives the words the meter's room, the title in larger type. **Spectrum only** gives the spectrum the whole panel, with the progress line under it. *The track* is the title, the artist and, where there is room, the album, scrolling when they do not fit, with the time row, the format and the icons as the panel allows and a progress line at the foot. |
+| Track time | Played and total (1:23 / 3:20), default; Played (1:23); Remaining (-1:57); Off | The time row. A radio stream has no length, so it shows the time played whatever the choice. |
+| Show the sample rate and bit depth | on | `44.1k 16b` beside the volume wedge and the connection icon; a stream shows its bitrate instead. Off leaves the volume and the connection. |
+| Peak marks on the meters | on | A mark that holds above each bar for most of a second, then falls. |
+| Meter gain (dB) | -12 to +12, default 0 | Lifts or lowers every meter. The tap reads the music **before** the volume control, so the meters show the recording's level, not the knob: a quiet classical master sits low at any volume, a loud master pins the bars. Give a quiet collection +6, hold a loud one at -6; 0 shows the recording as it is, over a 60 dB range. |
+
+## Standby
+
+What the display shows while nothing plays, and when it goes dark.
+
+| Setting | Values | What it does |
+| --- | --- | --- |
+| While stopped, show | Time and date (default); Nothing: the display goes dark | With the time and date, a strip (128x32) shows the time alone; taller panels show the address and the connection along the top, the time as large as the panel allows, the date beneath. |
+| Display off after (minutes) | 0 to 1440, default 30 | Minutes of standby before the display switches off; 0 keeps the clock on. The display comes back the moment something plays. |
+| Clock format | `20:45` (default), `20:45:07`, `08:45 pm`, `8:45 pm`, `08:45:07 pm` | The same choices as lcd1602-vumeter. The player's time zone (Settings, System). |
+| Date format | `Tue 13 Oct` (default), `Tuesday 13 October`, `Tue 13 Oct 2026`, `13.10.2026`, `13/10/2026`, `10/13/2026`, `2026-10-13`, `Tue 13.10.`, `Tuesday` | The names are English on the panel. |
+| Show the player's address | on | The IP address in the corner of the standby screen, handy for reaching the player. |
 
 ## Connection
 
@@ -30,10 +54,10 @@ What the display says as the player boots, stands ready, pauses, restarts and sh
 | Show boot and shutdown messages | on | Off, the display shows nothing until the player's state arrives, and clears at shutdown. |
 | While booting | `Volumio\|booting...` | From the service's start, before Volumio is up, until the plugin says ready. |
 | When ready | `Volumio\|ready` | For a few seconds once the plugin has started. |
-| While paused | `Paused\|waiting on music` | While the player is paused or stopped. |
+| While paused | `Paused\|waiting on music` | While the player is paused; off, the playing page stays with the bars at rest. |
 | Shutting down | `Volumio\|shutting down` | From the moment Volumio begins to shut down until power goes; the panel is then switched off. |
 | Restarting | `Volumio\|restarting` | From the moment Volumio begins to restart. |
 
 ## Where the settings live
 
-`/data/configuration/system_hardware/just_oled/config.json`, in Volumio's store format. The daemon reads it at start and again when the page is saved.
+`/data/configuration/system_hardware/just_oled/config.json`, in Volumio's store format. The daemon reads it at start and again when the page is saved. A setting the store does not have (a plugin updated from an earlier build) takes its default until that section is saved once.

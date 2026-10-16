@@ -4,5 +4,6 @@
 - [[Quick-Start]]
 - [[Wiring]]
 - [[Displays]]
+- [[Screens]]
 - [[Settings]]
 - [[Troubleshooting]]
