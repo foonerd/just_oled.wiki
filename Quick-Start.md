@@ -41,7 +41,7 @@ Once the plugin has been through field testing and Volumio's review, it will be 
 
 In Volumio, open Settings, Plugins, Installed Plugins, and turn Just OLED on. On its settings page choose the wiring you used and the panel (the controller and pixel size, as printed on the module or its page; Detect says what the I2C bus finds), then press Test display: a frame round the edge, a small square in the top-left corner, a diagonal, three bars (red, green, blue on a colour panel) and a ramp from black to white should appear. If the picture is offset, mirrored or the wrong size, the panel is a near neighbour of the one chosen; [[Displays]] says which to try, and [[Troubleshooting]] reads the picture.
 
-The audio tap joins the player's output chain when Volumio builds it at start, so the first start after the install shows the player's state but no levels; the plugin says so and offers the restart. After it, play something: the spectrum moves.
+The audio tap joins the player's output chain when Volumio builds it. Current Volumio 4 images rebuild the chain the moment the plugin is turned on, and the bars move at the first play; an image that builds the chain only at start shows the player's state but no levels until a restart, and the plugin says so and offers it.
 
 ## 4. What the panel shows
 
