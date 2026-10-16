@@ -45,7 +45,7 @@ The audio tap joins the player's output chain when Volumio builds it. Current Vo
 
 ## 4. What the panel shows
 
-![The playing page on a 128x64 monochrome panel](images/screens/128x64-mono-playing.png)
+![The playing page on a 128x64 monochrome panel](images/screens/128x64-mono-face-spectrum.png)
 
 While the player boots, the boot text; once Volumio is up, the ready text for a moment. Playing: the face chosen on the settings page, the spectrum with the track by default: the title and the artist (and the album where the panel has the rows), the time played and the track's length, the sample rate and bit depth, the volume, the connection, and a progress line; a single level bar stands in for the spectrum on DSD, which has none. Paused: the pause text. Stopped: the time and date, large, with the player's address; after half an hour the panel goes dark until something plays. On shutdown or restart the farewell text, then the panel is switched off. The [face](Settings#face), the [standby page](Settings#standby) and the [messages](Settings#messages) are all on the plugin's settings page. [[Screens]] shows every page on every panel class.
 

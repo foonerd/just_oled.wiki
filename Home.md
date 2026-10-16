@@ -1,10 +1,12 @@
 # Just OLED
 
-Spectrum, VU bars, the track and a clock on a small OLED, moving with the music on a Volumio player. An audio tap in the player's ALSA chain measures every source, files, radio, streaming, AirPlay and Spotify alike, without touching the sound. While music plays the display shows the face you choose: the spectrum, the stereo spectrum, the spectrum with left and right levels, the levels alone, the track alone in larger type, or the spectrum across the whole panel, with the track's time, the format and a progress line; while nothing plays, the time and date in your formats, with the player's address, going dark after a while; and it tells you when the player boots, restarts and shuts down.
+![The spectrum face on a 128x128 colour panel](images/screens/128x128-rgb-face-spectrum.png) ![The amber theme on a 128x128 colour panel](images/screens/128x128-rgb-theme-amber.png)
+
+Spectrum, VU bars, the track and a clock on a small OLED, moving with the music on a Volumio player. An audio tap in the player's ALSA chain measures every source, files, radio, streaming, AirPlay and Spotify alike, without touching the sound. While music plays the display shows the face you choose: the spectrum, the stereo spectrum, the spectrum with left and right levels, the levels alone, the track alone in larger type, or the spectrum across the whole panel, with the track's time, the format and a progress line, in the colours you pick on a colour panel; while nothing plays, the time and date in your formats, with the player's address, going dark after a while; and it tells you when the player boots, restarts and shuts down.
 
 One plugin for the whole family of small OLED modules, monochrome, greyscale and colour, over I2C or SPI: the [[Displays]] page lists every controller and panel the daemon knows, and says which have been verified on a module and which are described from the data sheet.
 
-**Where the project stands.** Version 0.1.1 is out on the [releases page](https://github.com/foonerd/just_oled/releases). The tap, the daemon, the faces and the drivers for every common controller are in; the first module, a Waveshare 1.5" RGB OLED (SSD1351), has drawn them on the bench and the rest are described from the data sheets until a module of each has been through it. [[Screens]] shows the pages; [[Wiring]] has the drawings; [[Settings]] has every choice.
+**Where the project stands.** Version 0.1.2 is on the [releases page](https://github.com/foonerd/just_oled/releases). The tap, the daemon, the faces, the colours and the drivers for every common controller are in; the first module, a Waveshare 1.5" RGB OLED (SSD1351), has drawn them on the bench and the rest are described from the data sheets until a module of each has been through it. [[Screens]] shows the pages; [[Wiring]] has the drawings; [[Settings]] has every choice.
 
 ## Start here
 
