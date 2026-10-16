@@ -6,25 +6,7 @@ Two ways to hang an OLED on a Raspberry Pi: four wires for I2C, seven for SPI. T
 
 ## I2C: four wires
 
-```mermaid
-flowchart LR
-    subgraph Pi["Raspberry Pi 40-pin header"]
-        P1["pin 1 · 3V3"]
-        P3["pin 3 · GPIO 2 · SDA1"]
-        P5["pin 5 · GPIO 3 · SCL1"]
-        P6["pin 6 · GND"]
-    end
-    subgraph OLED["OLED module"]
-        VCC
-        SDA
-        SCL
-        GND
-    end
-    P1 --- VCC
-    P3 --- SDA
-    P5 --- SCL
-    P6 --- GND
-```
+![I2C wiring: VCC to pin 1, GND to pin 6, SCL to pin 5 (GPIO 3), SDA to pin 3 (GPIO 2)](images/wiring/i2c.png)
 
 | Module pin (as printed) | Raspberry Pi | BCM | Header pin |
 | --- | --- | --- | --- |
@@ -53,34 +35,13 @@ Two wirings are in common use, and both are on the settings page. They differ on
 | DC, D/C | data / command | **GPIO 24, pin 18** | **GPIO 25, pin 22** |
 | RST, RES | reset | **GPIO 25, pin 22** | **GPIO 27, pin 13** |
 
-```mermaid
-flowchart LR
-    subgraph Pi["Raspberry Pi 40-pin header, Waveshare wiring"]
-        P1["pin 1 · 3V3"]
-        P6["pin 6 · GND"]
-        P19["pin 19 · GPIO 10 · MOSI"]
-        P23["pin 23 · GPIO 11 · SCLK"]
-        P24["pin 24 · GPIO 8 · CE0"]
-        P22["pin 22 · GPIO 25"]
-        P13["pin 13 · GPIO 27"]
-    end
-    subgraph OLED["OLED module"]
-        VCC
-        GND
-        DIN
-        CLK
-        CS
-        DC
-        RST
-    end
-    P1 --- VCC
-    P6 --- GND
-    P19 --- DIN
-    P23 --- CLK
-    P24 --- CS
-    P22 --- DC
-    P13 --- RST
-```
+**SPI, generic**, the pins as a seven-pin module from mpd_oled's or luma's world prints them:
+
+![SPI generic wiring: GND pin 6, VCC pin 1, D0/CLK pin 23, D1/DIN pin 19, RES pin 22 (GPIO 25), DC pin 18 (GPIO 24), CS pin 24](images/wiring/spi.png)
+
+**SPI, Waveshare**, the pins as every Waveshare module page prints them:
+
+![SPI Waveshare wiring: VCC pin 1, GND pin 6, DIN pin 19, CLK pin 23, CS pin 24, DC pin 22 (GPIO 25), RST pin 13 (GPIO 27)](images/wiring/spi_waveshare.png)
 
 A module wired from a Waveshare page needs **SPI, Waveshare**; a player coming from mpd_oled, or wired from a luma example, needs **SPI, generic**. **SPI, custom** takes any bus, chip select (CE1 is GPIO 7, pin 26) and GPIOs.
 
@@ -88,7 +49,7 @@ SPI needs `dtparam=spi=on`; the installer writes it into `/boot/userconfig.txt` 
 
 ## Per module
 
-One drawing per catalogue entry, with the module's pins as the vendor prints them, follows here as the drawings are generated from the catalogue. Until then, the tables above and the module's own page are the reference.
+The three drawings above cover every module on the settings page's named wirings; the module's pin labels, as the vendors print them, are in the drawings and the tables. A drawing per catalogue entry, in the vendor's exact pin order, follows as modules go through the bench.
 
 ## A PC
 
