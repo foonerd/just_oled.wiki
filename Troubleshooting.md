@@ -79,11 +79,10 @@ The daemon answers on the player as the `volumio` user:
 cd /data/plugins/system_hardware/just_oled
 scripts/run.sh --list                 # every panel the daemon knows
 scripts/run.sh --probe                # the buses and GPIO chips this machine has, and the settings
-scripts/run.sh --test                 # the test picture on the configured panel for ten seconds
-scripts/run.sh --test --hold 0        # ... and leave it up
+scripts/run.sh --test                 # the test picture for ten seconds (--hold 0 leaves it up)
+scripts/run.sh --say "row 1|row 2"    # a message on the panel for three seconds (--hold S)
+scripts/run.sh --ping                 # how the running daemon is, as one line of JSON
 scripts/run.sh --version
 ```
 
-`--probe` lists each `/dev/i2c-N` with the catalogued addresses that answer on it, each `/dev/spidevB.C`, each `/dev/gpiochipN` with its label and which one is the header, and then the settings as the daemon reads them, with `present`, `MISSING`, `answers` or `SILENT` against the device the panel needs. `--test` opens the panel the settings name, starts it, draws the picture and prints how long the frame took. Both take `--config PATH` to read settings from a file other than Volumio's store. Stop the display service first when the daemon is running (`sudo systemctl stop just-oled`), as two programs on one panel confuse it; the service comes back at the next boot or `sudo systemctl start just-oled`.
-
-`--say` and `--ping` arrive with the daemon proper.
+`--probe` lists each `/dev/i2c-N` with the catalogued addresses that answer on it, each `/dev/spidevB.C`, each `/dev/gpiochipN` with its label and which one is the header, and then the settings as the daemon reads them, with `present`, `MISSING`, `answers` or `SILENT` against the device the panel needs. `--test` asks the running daemon for the picture, or, when no daemon runs, opens the panel itself and draws it. `--ping` answers with the panel the daemon drives (or why it cannot), whether the audio ring is live, the phase (`boot`, `ready`, `player`, `message`, `test`, `farewell`) and the player's status. Both take `--config PATH` and `--socket PATH` when the daemon runs with other than the defaults.

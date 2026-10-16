@@ -1,6 +1,6 @@
 # Displays
 
-Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module. Nothing is verified yet; the first release's bench work turns the Waveshare entries over first.
+Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module. The bench turns entries over one module at a time; the first, the Waveshare 1.5" RGB module, is in.
 
 | Panel | Controller | Pixels | Format | Bus | I2C address | Status | Modules |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Every panel the daemon knows, as `just-oled --list` prints it. The panel setting
 | `ssd1362_256x64` | SSD1362 | 256x64 | 4 bpp grey | I2C, SPI | 0x3C, 0x3D | described | 3.12" 256x64 greyscale modules of the newer kind. |
 | `ch1120_128x128` | CH1120 | 128x128 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | SparkFun Qwiic OLED 1.5" 128x128 (LCD-29530), Winstar WEO128128HWAP3N00000. |
 | `ssd1331_96x64` | SSD1331 | 96x64 | RGB565 | SPI |  | described | 0.95" and 0.96" colour modules: Waveshare 0.95inch RGB OLED (A)/(B), Adafruit 684. |
-| `ssd1351_128x128` | SSD1351 | 128x128 | RGB565 | SPI |  | described | 1.5" colour modules: Waveshare 1.5inch RGB OLED Module, Adafruit 1431, Newhaven NHD-1.5-128128UGC3. |
+| `ssd1351_128x128` | SSD1351 | 128x128 | RGB565 | SPI |  | verified | 1.5" colour modules: Waveshare 1.5inch RGB OLED Module (on the bench), Adafruit 1431, Newhaven NHD-1.5-128128UGC3. |
 | `ssd1351_128x96` | SSD1351 | 128x96 | RGB565 | SPI |  | described | 1.27" colour modules: Waveshare 1.27inch RGB OLED Module, Adafruit 1673, Newhaven NHD-1.27-12896UGC3. Rows 0 to 95 of the 128x128 RAM. |
 | `ssd1357_64x128` | SSD1357 | 64x128 | RGB565 | SPI |  | described | Waveshare 0.96inch RGB OLED Module. A 64-column window of the 128x128 RAM. |
 

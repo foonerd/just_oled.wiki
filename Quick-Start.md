@@ -43,9 +43,9 @@ In Volumio, open Settings, Plugins, Installed Plugins, and turn Just OLED on. On
 
 The audio tap joins the player's output chain when Volumio builds it at start, so the first start after the install shows the player's state but no levels; the plugin says so and offers the restart. After it, play something: the spectrum moves.
 
-## 4. Look at the settings
+## 4. What the panel shows
 
-The plugin's page under Plugins, Installed has the [connection](Settings#connection) and the [messages](Settings#messages); the pages, the meter and the standby screen follow in the next releases. The defaults suit a 0.96" SSD1306 module on the hardware I2C bus.
+While the player boots, the boot text; once Volumio is up, the ready text for a moment. Playing: the title, the artist where the panel has the rows, and the spectrum bars below, following the music; a single level bar instead on DSD, which has no spectrum. Paused: the pause text. Stopped: the time, large; after half an hour the panel goes dark until something happens. On shutdown or restart the farewell text, then the panel is switched off. The texts are on the plugin's settings page under [messages](Settings#messages), and can be turned off together.
 
 ## When nothing shows
 
