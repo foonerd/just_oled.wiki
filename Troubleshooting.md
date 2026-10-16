@@ -22,14 +22,19 @@ The journal says what the daemon did: which device it opened, which entry it dri
 
 ## Test display shows something, but wrong
 
+The test picture is made so one look says what is off: a one-pixel frame all round, a small square in the top-left corner, a diagonal from that corner to the opposite one, three bars across the middle in the order red, green, blue from left to right (three greys on a greyscale panel, three blocks on a one-bit panel), and under them a ramp from black at the left to white at the right.
+
 | What you see | What it means |
 | --- | --- |
+| The frame does not reach one or more edges | The window is too small for the glass: a larger entry of the same controller. |
 | The picture fills the top half, the bottom is dark | A 128x32 entry on a 128x64 panel: choose the 128x64 entry. |
 | Every other row is drawn, the picture is squashed | A 128x64 entry on a 128x32 panel: choose the 128x32 entry. |
 | Two blank columns at one edge and the other edge wrapped | An SH1106 driven as SSD1306: choose the SH1106 entry. |
 | The picture shifted two columns | An SSD1306 driven as SH1106: choose the SSD1306 entry. |
-| Mirrored or upside down | Orientation, or a module whose glass is mounted the other way; try Upside down first. |
+| The square is in another corner | Orientation: the module is mounted the other way; set Upside down. A square top-right or bottom-left means the glass is mirrored on one axis, which an entry's remap setting would fix; say so on the issues page with the module's name. |
+| Bars blue, green, red | The module's colour order differs from the entry's; say so on the issues page with the module's name. |
 | Fine lines missing, or a dim picture on a 256x64 panel | A 4 bpp greyscale panel driven as 1 bpp or the other way round: the entry's Format column on [[Displays]] says which the controller is. |
+| The ramp is banded or shows colour fringes | The pixel packing does not match the controller: a near neighbour of the entry chosen. |
 
 ## The bars do not move
 
@@ -71,8 +76,14 @@ It replaces the plugin's folder, runs the installer again and keeps the settings
 The daemon answers on the player as the `volumio` user:
 
 ```sh
-/data/plugins/system_hardware/just_oled/scripts/run.sh --list          # every panel the daemon knows
-/data/plugins/system_hardware/just_oled/scripts/run.sh --version
+cd /data/plugins/system_hardware/just_oled
+scripts/run.sh --list                 # every panel the daemon knows
+scripts/run.sh --probe                # the buses and GPIO chips this machine has, and the settings
+scripts/run.sh --test                 # the test picture on the configured panel for ten seconds
+scripts/run.sh --test --hold 0        # ... and leave it up
+scripts/run.sh --version
 ```
 
-`--probe`, `--test`, `--say` and `--ping` arrive with the daemon proper.
+`--probe` lists each `/dev/i2c-N` with the catalogued addresses that answer on it, each `/dev/spidevB.C`, each `/dev/gpiochipN` with its label and which one is the header, and then the settings as the daemon reads them, with `present`, `MISSING`, `answers` or `SILENT` against the device the panel needs. `--test` opens the panel the settings name, starts it, draws the picture and prints how long the frame took. Both take `--config PATH` to read settings from a file other than Volumio's store. Stop the display service first when the daemon is running (`sudo systemctl stop just-oled`), as two programs on one panel confuse it; the service comes back at the next boot or `sudo systemctl start just-oled`.
+
+`--say` and `--ping` arrive with the daemon proper.

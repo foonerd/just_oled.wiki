@@ -19,7 +19,7 @@ How the OLED is wired and which panel it is.
 | Reset GPIO | 0 to 27 | Custom SPI only. BCM number wired to the module's RST pin. |
 | Orientation | Normal, Upside down | Turns the picture for a module mounted the other way up. |
 | Detect | button | Reads the I2C bus and says what answers. SPI panels cannot be read. |
-| Test display | button | Draws a frame, the corners and the panel's name for a few seconds, so a wrong entry is seen at once. |
+| Test display | button | Draws the test picture for a few seconds: a frame, a square in the top-left corner, a diagonal, red-green-blue bars and a black-to-white ramp, so a wrong entry, orientation or colour order is seen at once ([[Troubleshooting]] reads it). |
 
 ## Messages
 
