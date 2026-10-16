@@ -1,6 +1,6 @@
 # Displays
 
-Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module. The bench turns entries over one module at a time; the first, the Waveshare 1.5" RGB module, is in.
+Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module; *not yet driven* is catalogued but has no sequence in the binary yet, and the settings page does not offer it. The bench turns entries over one module at a time; the first, the Waveshare 1.5" RGB module, is in.
 
 | Panel | Controller | Pixels | Format | Bus | I2C address | Status | Modules |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Every panel the daemon knows, as `just-oled --list` prints it. The panel setting
 | `sh1106_128x64` | SH1106 | 128x64 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | 1.3" modules: Waveshare 1.3inch OLED (A)/(B) and 1.3inch OLED HAT, the generic 1.3" four-pin I2C board. Written a page at a time; two columns of offset in the 132-wide RAM. |
 | `sh1107_128x128` | SH1107 | 128x128 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | 1.12" and 1.5" modules: Adafruit 5297, Pimoroni 1.12", Grove OLED 1.12" V2/V3, Waveshare 1.5inch OLED Module (B). Pages run along the long axis. |
 | `sh1107_64x128` | SH1107 | 64x128 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | Waveshare 1.3inch OLED Module (C) and Pico-OLED-1.3. Half of the 128x128 RAM; some want SPI mode 3. |
-| `sh1107_128x64` | SH1107 | 128x64 | 1 bpp | I2C | 0x3C, 0x3D | described | Adafruit 128x64 OLED FeatherWing (4650). |
+| `sh1107_128x64` | SH1107 | 128x64 | 1 bpp | I2C | 0x3C, 0x3D | not yet driven | Adafruit 128x64 OLED FeatherWing (4650). |
 | `ssd1327_128x128` | SSD1327 | 128x128 | 4 bpp grey | I2C, SPI | 0x3C, 0x3D | described | 1.5" greyscale modules: Waveshare 1.5inch OLED Module, Adafruit 4741. Sixteen grey levels. |
 | `ssd1327_128x96` | SSD1327 | 128x96 | 4 bpp grey | I2C, SPI | 0x3C, 0x3D | described | Waveshare 1.32inch OLED Module. |
 | `ssd1327_96x96` | SSD1327 | 96x96 | 4 bpp grey | I2C | 0x3C, 0x3D | described | Grove OLED 1.12" V1.0. |
@@ -24,11 +24,11 @@ Every panel the daemon knows, as `just-oled --list` prints it. The panel setting
 | `ssd1325_128x64` | SSD1325 | 128x64 | 4 bpp grey | SPI |  | described | Adafruit 2.7" 128x64 module kit (2674), Newhaven NHD-2.7-12864. |
 | `sh1122_256x64` | SH1122 | 256x64 | 4 bpp grey | I2C, SPI | 0x3C, 0x3D | described | 2.08" 256x64 greyscale modules. |
 | `ssd1362_256x64` | SSD1362 | 256x64 | 4 bpp grey | I2C, SPI | 0x3C, 0x3D | described | 3.12" 256x64 greyscale modules of the newer kind. |
-| `ch1120_128x128` | CH1120 | 128x128 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | SparkFun Qwiic OLED 1.5" 128x128 (LCD-29530), Winstar WEO128128HWAP3N00000. |
+| `ch1120_128x128` | CH1120 | 128x128 | 1 bpp | I2C, SPI | 0x3C, 0x3D | not yet driven | SparkFun Qwiic OLED 1.5" 128x128 (LCD-29530), Winstar WEO128128HWAP3N00000. |
 | `ssd1331_96x64` | SSD1331 | 96x64 | RGB565 | SPI |  | described | 0.95" and 0.96" colour modules: Waveshare 0.95inch RGB OLED (A)/(B), Adafruit 684. |
 | `ssd1351_128x128` | SSD1351 | 128x128 | RGB565 | SPI |  | verified | 1.5" colour modules: Waveshare 1.5inch RGB OLED Module (on the bench), Adafruit 1431, Newhaven NHD-1.5-128128UGC3. |
 | `ssd1351_128x96` | SSD1351 | 128x96 | RGB565 | SPI |  | described | 1.27" colour modules: Waveshare 1.27inch RGB OLED Module, Adafruit 1673, Newhaven NHD-1.27-12896UGC3. Rows 0 to 95 of the 128x128 RAM. |
-| `ssd1357_64x128` | SSD1357 | 64x128 | RGB565 | SPI |  | described | Waveshare 0.96inch RGB OLED Module. A 64-column window of the 128x128 RAM. |
+| `ssd1357_64x128` | SSD1357 | 64x128 | RGB565 | SPI |  | not yet driven | Waveshare 0.96inch RGB OLED Module. A 64-column window of the 128x128 RAM. |
 
 ## Telling them apart
 
