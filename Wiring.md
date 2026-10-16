@@ -15,7 +15,7 @@ Two ways to hang an OLED on a Raspberry Pi: four wires for I2C, seven for SPI. T
 | SDA (DIN on a Waveshare board in I2C mode) | SDA1 | GPIO 2 | 3 |
 | SCL (CLK on a Waveshare board in I2C mode) | SCL1 | GPIO 3 | 5 |
 
-Four-pin modules print the pins in either order, `GND VCC SCL SDA` or `VCC GND SCL SDA`: read the board, not the neighbour's. Volumio's own boot configuration enables this bus (`dtparam=i2c_arm=on`); the installer adds it where it is missing. This is the **I2C** wiring on the settings page; the address is found automatically.
+Four-pin modules print the pins in either order, `GND VCC SCL SDA` or `VCC GND SCL SDA`: read the board, not the neighbour's. Volumio's own boot configuration enables this bus (`dtparam=i2c_arm=on`); the installer adds it where it is missing. This is the **I2C** wiring on the settings page; the address is found automatically. The bus runs at the Pi's 100 kHz unless the [I2C bus speed](Settings#connection) setting raises it: at 100 kHz a 128x64 panel refreshes ten times a second, at 400 kHz twenty-five.
 
 A module whose Waveshare-style seven-pin header is set to I2C by its solder resistors (BS0/BS1, R1/R2 or two 0R jumpers; see the module's page) connects DIN to SDA and CLK to SCL; CS and DC are left open or tied as the module's page says, and DC usually chooses the address, 0x3C low, 0x3D high. **RES on such a module must not be left floating**: the four-pin modules reset themselves at power-on, but a seven-pin module in I2C mode, and most of the 2.42" SSD1309 boards, bring the reset out and the controller stays dark until the pin is high. Tie RES to 3.3 V (pin 1 or 17), or to a GPIO that the I2C wiring does not use. The I2C wiring has no reset pin of its own, as the four-pin modules have none to drive.
 
