@@ -18,7 +18,7 @@ The 0.91" strips (SSD1306, SSD1305): one row of text and the bars.
 
 ## 256 x 64, greyscale
 
-The 2.42" to 3.12" wide panels (SSD1322, SSD1362, SH1122): sixty-four bars.
+The 2.42" to 3.12" wide panels (SSD1322, SSD1362, SH1122): forty bars beside the time and format, sixty-four with the title alone.
 
 ![Pages on a 256x64 greyscale panel](images/screens/256x64-grey-sheet.png)
 
