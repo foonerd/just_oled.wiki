@@ -2,6 +2,8 @@
 
 The plugin's page is under Settings, Plugins, Installed Plugins, Just OLED. Four sections, in the order of how often they are touched: the face, standby, the connection, the messages. A save in any section reaches the display within a couple of seconds; only a bus change asks for a restart.
 
+The page follows the player's language (Settings, Appearance) in English, German, French, Italian, Dutch, Spanish, Polish, Japanese and Chinese; any other language shows English. The panel itself stays in English: the message texts are yours to write, and the day and month names on the standby screen are English by design, since the fonts carry the Latin, Greek and Cyrillic scripts but not every language's.
+
 ## Face
 
 What the display shows while music plays. Every face lays itself out for the panel it is on; the [[Screens]] page shows each on each panel class.
