@@ -6,7 +6,7 @@ Spectrum, VU bars, the track and a clock on a small OLED, moving with the music 
 
 One plugin for the whole family of small OLED modules, monochrome, greyscale and colour, over I2C or SPI: the [[Displays]] page lists every controller and panel the daemon knows, and says which have been verified on a module and which are described from the data sheet.
 
-**Where the project stands.** Version 0.1.3 is on the [releases page](https://github.com/foonerd/just_oled/releases). The tap, the daemon, the faces, the colours and the drivers for every common controller are in; two modules have drawn them on the bench, a Waveshare 1.5" RGB OLED (SSD1351, SPI) and a 2.42" OLED (SSD1309, over SPI and over I2C), and the rest are described from the data sheets until a module of each has been through it. [[Screens]] shows the pages; [[Wiring]] has the drawings; [[Settings]] has every choice.
+**Where the project stands.** Version 0.1.4 is on the [releases page](https://github.com/foonerd/just_oled/releases). The tap, the daemon, the faces, the colours and the drivers for every common controller are in; two modules have drawn them on the bench, a Waveshare 1.5" RGB OLED (SSD1351, SPI) and a 2.42" OLED (SSD1309, over SPI and over I2C), and the rest are described from the data sheets until a module of each has been through it. [[Screens]] shows the pages; [[Wiring]] has the drawings; [[Settings]] has every choice.
 
 ## Start here
 
