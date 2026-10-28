@@ -21,9 +21,9 @@ A module whose Waveshare-style seven-pin header is set to I2C by its solder resi
 
 **I2C, custom** on the settings page takes another bus or address: bus 0 is the HAT EEPROM bus on GPIO 0 and 1 (pins 27 and 28), enabled with `dtparam=i2c_vc=on`; a bus number of 3 or more makes a software bus on any two GPIOs you name (`dtoverlay=i2c-gpio`), slower than the hardware bus. Both lines go into `/boot/userconfig.txt` when you save and take a restart.
 
-## SPI: seven wires
+## SPI: seven wires, eight on a TFT
 
-Two wirings are in common use, and both are on the settings page. They differ only in the two GPIOs for DC and RST.
+Two wirings are in common use, and both are on the settings page. They differ only in the two GPIOs for DC and RST. A TFT LCD adds a backlight pin, BL, on GPIO 18 (pin 12) in both.
 
 | Module pin (as printed) | Role | **SPI, generic** (mpd_oled, luma) | **SPI, Waveshare** (the module pages) |
 | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Two wirings are in common use, and both are on the settings page. They differ on
 | CS | chip select | CE0, GPIO 8, pin 24 | CE0, GPIO 8, pin 24 |
 | DC, D/C | data / command | **GPIO 24, pin 18** | **GPIO 25, pin 22** |
 | RST, RES | reset | **GPIO 25, pin 22** | **GPIO 27, pin 13** |
+| BL, LED (TFT only) | backlight | **GPIO 18, pin 12** | **GPIO 18, pin 12** |
 
 **SPI, generic**, the pins as a seven-pin module from mpd_oled's or luma's world prints them:
 
@@ -43,13 +44,17 @@ Two wirings are in common use, and both are on the settings page. They differ on
 
 ![SPI Waveshare wiring: VCC pin 1, GND pin 6, DIN pin 19, CLK pin 23, CS pin 24, DC pin 22 (GPIO 25), RST pin 13 (GPIO 27)](images/wiring/spi_waveshare.png)
 
-A module wired from a Waveshare page needs **SPI, Waveshare**; a player coming from mpd_oled, or wired from a luma example, needs **SPI, generic**. **SPI, custom** takes any bus, chip select (CE1 is GPIO 7, pin 26) and GPIOs.
+A module wired from a Waveshare page needs **SPI, Waveshare**; a player coming from mpd_oled, or wired from a luma example, needs **SPI, generic**. **SPI, custom** takes any bus, chip select (CE1 is GPIO 7, pin 26) and GPIOs; -1 for a reset or backlight line the module does not have.
+
+**SPI, Pimoroni HAT** is the wiring of the Pirate Audio HATs and the Display HAT Mini, which sit on the header and need no wires: CE1 (GPIO 7, pin 26), DC on GPIO 9 (pin 21), backlight on GPIO 13 (pin 33), no reset line. The Pirate Audio glasses are the `st7789_240x240` entry, the Display HAT Mini is `st7789_240x320`; both mount landscape, so *Orientation* is a quarter turn.
+
+A TFT's backlight follows the display: lit once the controller has started, dark in standby. A module whose BL pin is tied to 3.3 V on the board is always lit; set the backlight GPIO to -1 and the daemon leaves the line alone.
 
 SPI needs `dtparam=spi=on`; the installer writes it into `/boot/userconfig.txt` where it is missing and the plugin asks for the restart.
 
 ## Per module
 
-The three drawings above cover every module on the settings page's named wirings; the module's pin labels, as the vendors print them, are in the drawings and the tables. A drawing per catalogue entry, in the vendor's exact pin order, follows as modules go through the bench.
+The drawings above cover every module on the settings page's named wirings; the module's pin labels, as the vendors print them, are in the drawings and the tables. A drawing per catalogue entry, in the vendor's exact pin order, follows as modules go through the bench.
 
 ## A PC
 

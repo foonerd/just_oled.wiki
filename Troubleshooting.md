@@ -35,6 +35,10 @@ The test picture is made so one look says what is off: a one-pixel frame all rou
 | Bars blue, green, red | The module's colour order differs from the entry's; say so on the issues page with the module's name. |
 | Fine lines missing, or a dim picture on a 256x64 panel | A 4 bpp greyscale panel driven as 1 bpp or the other way round: the entry's Format column on [[Displays]] says which the controller is. |
 | The ramp is banded or shows colour fringes | The pixel packing does not match the controller: a near neighbour of the entry chosen. |
+| A TFT shows a white or black screen, no picture | The backlight pin is not driven or the controller did not start. `--probe` names the backlight GPIO the daemon drives; a module with BL tied to 3.3 V wants -1 there. A black glass with the backlight lit is a wrong DC or reset pin. |
+| A TFT shows the picture with a band of noise along one edge, or the frame is short on one side | The entry's window is another glass's of the same controller: a 240x240 or 135x240 entry on a 240x320 glass, or the other way round. Choose the entry of the printed pixel size. |
+| A TFT shows a photographic negative: dark frame on a light ground | The glass wants the inversion the other way; say so on the issues page with the module's name. |
+| A TFT is landscape when it should be portrait, or the other way | Orientation: 90 and 270 are the quarter turns, in the controller; try the other quarter when the picture is upside down. |
 
 ## The bars do not move
 

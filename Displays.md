@@ -1,6 +1,8 @@
 # Displays
 
-Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module; *not yet driven* is catalogued but has no sequence in the binary yet, and the settings page does not offer it. The bench turns entries over one module at a time; the first, the Waveshare 1.5" RGB module, is in.
+Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module; *not yet driven* is catalogued but has no sequence in the binary yet, and the settings page does not offer it. The bench turns entries over one module at a time: the Waveshare 1.5" RGB OLED (SSD1351), a 2.42" SSD1309 over SPI and over I2C, and the Waveshare 2" IPS LCD (ST7789V) are in.
+
+The OLEDs come first, then the SPI TFT LCDs (ST7789, ST7735, ILI9341). A TFT has a backlight pin and turns in its controller, so *Orientation* offers quarter turns for it: a portrait 240x320 module shows the 320x240 landscape pages. Colour, 16 bits a pixel, like the SSD1351.
 
 | Panel | Controller | Pixels | Format | Bus | I2C address | Status | Modules |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -29,6 +31,13 @@ Every panel the daemon knows, as `just-oled --list` prints it. The panel setting
 | `ssd1351_128x128` | SSD1351 | 128x128 | RGB565 | SPI |  | verified | 1.5" colour modules: Waveshare 1.5inch RGB OLED Module (on the bench), Adafruit 1431, Newhaven NHD-1.5-128128UGC3. |
 | `ssd1351_128x96` | SSD1351 | 128x96 | RGB565 | SPI |  | described | 1.27" colour modules: Waveshare 1.27inch RGB OLED Module, Adafruit 1673, Newhaven NHD-1.27-12896UGC3. Rows 0 to 95 of the 128x128 RAM. |
 | `ssd1357_64x128` | SSD1357 | 64x128 | RGB565 | SPI |  | not yet driven | Waveshare 0.96inch RGB OLED Module. A 64-column window of the 128x128 RAM. |
+| `st7789_240x320` | ST7789 | 240x320 | RGB565 | SPI |  | verified | 2.0" IPS modules: Waveshare 2inch LCD Module (ST7789V, seen on the bench at every turn), Adafruit 4311, Pimoroni Display HAT Mini (CE1, DC 9, backlight 13). The whole 240x320 RAM. |
+| `st7789_240x240` | ST7789 | 240x240 | RGB565 | SPI |  | described | 1.3" and 1.54" square IPS modules: Waveshare 1.3inch LCD Module, Pimoroni Pirate Audio HATs (CE1, DC 9, backlight 13), Adafruit 4313 and 3787. The first 240 rows of the RAM. |
+| `st7789_135x240` | ST7789 | 135x240 | RGB565 | SPI |  | described | 1.14" IPS modules: Waveshare 1.14inch LCD Module, Adafruit 4383. Columns 52 to 186 and rows 40 to 279 of the RAM. |
+| `st7789_170x320` | ST7789 | 170x320 | RGB565 | SPI |  | described | 1.9" IPS modules: Waveshare 1.9inch LCD Module, Adafruit 5394. Columns 35 to 204 of the RAM. |
+| `st7735_128x160` | ST7735 | 128x160 | RGB565 | SPI |  | described | 1.8" TFT modules: Waveshare 1.8inch LCD Module, Adafruit 358, the common red-tab boards. Colour order differs between boards; a swapped red and blue means the other order. |
+| `st7735_80x160` | ST7735 | 80x160 | RGB565 | SPI |  | described | 0.96" IPS modules: Waveshare 0.96inch LCD Module, Adafruit 3533. Columns 26 to 105 of the RAM, picture inverted as these glasses need. |
+| `ili9341_240x320` | ILI9341 | 240x320 | RGB565 | SPI |  | described | 2.2" to 3.2" TFT modules: Waveshare 2.4inch LCD Module, Adafruit 1770 and 1743, the common 2.8" boards with a touch panel. The whole 240x320 RAM. |
 
 ## Telling them apart
 
@@ -37,7 +46,7 @@ What the plugin can and cannot find out for you:
 | Bus | Found by Detect | Not knowable from the wire | What settles it |
 | --- | --- | --- | --- |
 | I2C | Which buses exist and which addresses answer (0x3C, 0x3D). | The controller behind the address, in nearly every case; the panel's pixel size; whether an SSD1306 board is really an SSD1309 or SSD1315 (same commands, so it does not matter). | The panel setting, and Test display. A picture that is 128 wide but shows only the top half is a 128x32 entry on a 128x64 panel, and the other way round; two blank columns at one edge on a 1.3" module means SSD1306 was chosen for an SH1106. |
-| SPI | Whether `/dev/spidevB.C` and the GPIO lines exist. | Everything about the module: SPI OLED controllers do not talk back. | The panel setting, and Test display. |
+| SPI | Whether `/dev/spidevB.C` and the GPIO lines exist. | Everything about the module: SPI OLED and TFT controllers do not talk back on these boards. | The panel setting, and Test display. On a TFT the picture also says whether the colour order is right: the bars read red, green, blue left to right. |
 
 ## Which entry for my module
 
@@ -46,5 +55,7 @@ Look for the controller on the module's own page or silkscreen; the Modules colu
 - **SSD1306, SSD1309, SSD1315 at 128x64**: the same commands. A module sold as one of these works on the `ssd1306_128x64` entry; the others exist for the few bytes they differ in (charge pump, reset) and to say what the board is.
 - **SH1106 against SSD1306 at 1.3"**: both are sold as "1.3 inch 128x64". The SH1106 entry writes page by page with a two-column offset; an SSD1306 driven as SH1106 shows a picture shifted two columns, an SH1106 driven as SSD1306 shows two blank columns and a wrapped edge.
 - **SH1107 128x128 against SSD1327 128x128**: the SH1107 is monochrome, the SSD1327 has sixteen greys; the module's page says which.
+
+- **ST7789 at 240x240, 135x240, 170x320 against 240x320**: the same controller; the entries differ in the window the glass shows of the 240x320 RAM. The module's printed pixel size picks the entry; a picture that shows a band of noise at one edge or loses a border is the wrong size for the glass.
 
 Something not in the table: open an issue with the module's name and page, the controller if it is printed anywhere, and a photo of the header. Entries are added from the data sheet and marked *described* until a user confirms.

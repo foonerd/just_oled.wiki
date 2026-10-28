@@ -35,11 +35,11 @@ What the display shows while nothing plays, and when it goes dark.
 
 ## Connection
 
-How the OLED is wired and which panel it is.
+How the OLED or TFT is wired and which panel it is.
 
 | Setting | Values | What it does |
 | --- | --- | --- |
-| Wiring | I2C; I2C, custom; SPI, generic; SPI, Waveshare; SPI, custom | How the module is wired, as the [[Wiring]] page shows. **I2C** is the header bus (GPIO 2 and 3) with the address found automatically. **SPI, generic** is the wiring of mpd_oled and the luma library: CE0, DC on GPIO 24, RST on GPIO 25. **SPI, Waveshare** is the wiring on Waveshare's module pages: CE0, DC on GPIO 25, RST on GPIO 27. The two custom choices show the fields below. |
+| Wiring | I2C; I2C, custom; SPI, generic; SPI, Waveshare; SPI, Pimoroni HAT; SPI, custom | How the module is wired, as the [[Wiring]] page shows. **I2C** is the header bus (GPIO 2 and 3) with the address found automatically. **SPI, generic** is the wiring of mpd_oled and the luma library: CE0, DC on GPIO 24, RST on GPIO 25. **SPI, Waveshare** is the wiring on Waveshare's module pages: CE0, DC on GPIO 25, RST on GPIO 27. Both put a TFT's backlight on GPIO 18. **SPI, Pimoroni HAT** is the Pirate Audio and Display HAT Mini: CE1, DC on GPIO 9, backlight on GPIO 13, no reset. The two custom choices show the fields below. |
 | Panel | one of the [[Displays]] entries | The controller and pixel size. The list is the daemon's own catalogue, so it names exactly what the shipped binary drives; entries not yet verified on a module say *(described)*. |
 | I2C bus number | 0 to 99, default 1 | Custom I2C only. The N of `/dev/i2c-N`: 1 is the header bus, 0 the HAT EEPROM bus (enabled when you save), 3 or more a software bus on the two GPIOs below (written when you save); both take a restart. |
 | SDA GPIO, SCL GPIO | 0 to 27, default 2 and 3 | Custom I2C only, for a software bus (bus number 3 or more). |
@@ -48,8 +48,9 @@ How the OLED is wired and which panel it is.
 | SPI bus | 0 to 9, default 0 | Custom SPI only. The B of `/dev/spidevB.C`. |
 | Chip select | 0 to 2, default 0 | Custom SPI only. The C of `/dev/spidevB.C`: 0 for CE0 (pin 24), 1 for CE1 (pin 26). |
 | Data/command GPIO | 0 to 27 | Custom SPI only. BCM number wired to the module's DC pin. |
-| Reset GPIO | 0 to 27 | Custom SPI only. BCM number wired to the module's RST pin. |
-| Orientation | Normal, Upside down | Turns the picture for a module mounted the other way up. |
+| Reset GPIO | -1 to 27 | Custom SPI only. BCM number wired to the module's RST pin; -1 for a module without one. |
+| Backlight GPIO | -1 to 27, default 18 | Custom SPI only, TFT LCDs. BCM number wired to the module's BL (LED) pin: 18 on Waveshare's modules, 13 on Pimoroni's HATs. Lit with the display, dark in standby. -1 when the backlight is tied to 3.3 V on the board; OLEDs have none. |
+| Orientation | Normal; 90 degrees; Upside down; 270 degrees | Turns the picture to the way the module is mounted. An OLED turns half way, in the daemon; a TFT turns in its controller and takes the quarter turns too, so a portrait 240x320 module shows the 320x240 landscape pages. On an OLED a quarter turn shows as Normal. |
 | Detect | button | Reads the I2C bus and says what answers. SPI panels cannot be read. |
 | Test display | button | Draws the test picture for a few seconds: a frame, a square in the top-left corner, a diagonal, red-green-blue bars and a black-to-white ramp, so a wrong entry, orientation or colour order is seen at once ([[Troubleshooting]] reads it). |
 
