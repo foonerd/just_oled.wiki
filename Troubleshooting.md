@@ -73,7 +73,9 @@ miniunzip ../just_oled-<version>.zip
 volumio plugin update
 ```
 
-It replaces the plugin's folder, runs the installer again and keeps the settings; the running plugin and display service go on with the old version until the player restarts, so restart it afterwards. Once the plugin is in the store, updates come through the Plugins page.
+It replaces the plugin's folder, runs the installer again and keeps the settings. Once the plugin is in the store, updates come through the Plugins page; the same applies there.
+
+What Volumio does on an update, whichever way it came: it stops the plugin, replaces the files, runs the installer, and then keeps the previous version's code in memory until the player restarts. The display comes back on its own, with the new daemon, as soon as the update finishes (the installer starts the service when the plugin was on). The settings page shows the new version's controls at once, but Save is answered by the previous version's code until the restart; from 0.1.8 on that code saves whatever the page declares, so a control added by an update is kept. Restart the player (`volumio vrestart`, or Reboot in the menu) after an update to have everything new; no full reboot is needed.
 
 ## Command line
 
