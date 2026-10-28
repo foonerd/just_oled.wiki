@@ -59,6 +59,8 @@ The tap measures the stream the player hands to the output chain, before Volumio
 
 The plugin is installed but turned off. The service is disabled with the plugin, so after the next restart the panel stays dark; until then, turn the plugin on, or uninstall it.
 
+A daemon that started on its own, after an update, a crash or a restart by hand, shows the boot rows only until the plugin's next heartbeat, within fifteen seconds: the plugin notices a daemon it has not seen before and hands it the player's state, fetched from Volumio at that moment.
+
 ## The clock is wrong
 
 The daemon reads the player's time zone at start; a time zone changed in Volumio's settings is read at the next start of the service (`sudo systemctl restart just-oled`) or at the next boot.
@@ -91,4 +93,4 @@ scripts/run.sh --ping                 # how the running daemon is, as one line o
 scripts/run.sh --version
 ```
 
-`--probe` lists each `/dev/i2c-N` with the catalogued addresses that answer on it, each `/dev/spidevB.C`, each `/dev/gpiochipN` with its label and which one is the header, and then the settings as the daemon reads them, with `present`, `MISSING`, `answers` or `SILENT` against the device the panel needs. `--test` asks the running daemon for the picture, or, when no daemon runs, opens the panel itself and draws it. `--ping` answers with the panel the daemon drives (or why it cannot), whether the audio ring is live, the phase (`boot`, `ready`, `player`, `message`, `test`, `farewell`) and the player's status. Both take `--config PATH` and `--socket PATH` when the daemon runs with other than the defaults.
+`--probe` lists each `/dev/i2c-N` with the catalogued addresses that answer on it, each `/dev/spidevB.C`, each `/dev/gpiochipN` with its label and which one is the header, and then the settings as the daemon reads them, with `present`, `MISSING`, `answers` or `SILENT` against the device the panel needs. `--test` asks the running daemon for the picture, or, when no daemon runs, opens the panel itself and draws it. `--ping` answers with the panel the daemon drives (or why it cannot), whether the audio ring is live, the phase (`boot`, `ready`, `player`, `message`, `test`, `farewell`), the player's status, the frame rate and the daemon's process id. Both take `--config PATH` and `--socket PATH` when the daemon runs with other than the defaults.
