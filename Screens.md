@@ -43,7 +43,7 @@ The 2.42" to 3.12" wide panels (SSD1322, SSD1362, SH1122): forty bars beside the
 
 ## 128 x 128, colour
 
-The 1.5" square colour module (SSD1351), and the 1.5" greyscale and 1.12" monochrome squares (SSD1327, SH1107) in their own levels: the meter across the top, the rows stacked under it, the standby clock pixel-doubled.
+The 1.5" square colour module (SSD1351), and the 1.5" greyscale and 1.12" monochrome squares (SSD1327, SH1107) in their own levels: the meter across the top, the rows stacked under it, the standby clock pixel-doubled (the 64-pixel digits do not fit 128 across).
 
 ![The faces on a 128x128 colour panel](images/screens/128x128-rgb-faces-sheet.png)
 
@@ -52,6 +52,18 @@ The 1.5" square colour module (SSD1351), and the 1.5" greyscale and 1.12" monoch
 ![The colours on a 128x128 colour panel](images/screens/128x128-rgb-themes-sheet.png)
 
 ![The pages on a 128x128 colour panel](images/screens/128x128-rgb-pages-sheet.png)
+
+## 320 x 240, colour
+
+The 2" TFT LCD in landscape (ST7789, ILI9341), and the 240 x 240 squares: a panel of 200 rows and more sets its pages one face larger (16, 24 and 32 px in place of 12, 16 and 24), with the icons and level bars doubled and a three-pixel progress line, so the type keeps the size it has on the OLEDs, whose pixels are coarser. The standby clock is in 64-pixel digits.
+
+![The faces on a 320x240 colour panel](images/screens/320x240-rgb-faces-sheet.png)
+
+![The track text and the rows on a 320x240 colour panel](images/screens/320x240-rgb-choices-sheet.png)
+
+![The colours on a 320x240 colour panel](images/screens/320x240-rgb-themes-sheet.png)
+
+![The pages on a 320x240 colour panel](images/screens/320x240-rgb-pages-sheet.png)
 
 ## 96 x 64, colour
 

@@ -6,7 +6,7 @@ Spectrum, VU bars, the track and a clock on a small OLED or TFT LCD, moving with
 
 One plugin for the whole family of small OLED modules, monochrome, greyscale and colour, over I2C or SPI, and for the small SPI TFT LCDs (ST7789, ST7735, ILI9341, with their backlight and quarter turns): the [[Displays]] page lists every controller and panel the daemon knows, and says which have been verified on a module and which are described from the data sheet.
 
-**Where the project stands.** Version 0.1.7 is on the [releases page](https://github.com/foonerd/just_oled/releases). The tap, the daemon, the faces, the colours and the drivers for every common controller are in; three modules have drawn them on the bench, a Waveshare 1.5" RGB OLED (SSD1351, SPI), a 2.42" OLED (SSD1309, over SPI and over I2C) and a Waveshare 2" IPS LCD (ST7789V, 320x240 landscape at 25 frames a second), and the rest are described from the data sheets until a module of each has been through it. [[Screens]] shows the pages; [[Wiring]] has the drawings; [[Settings]] has every choice.
+**Where the project stands.** Version 0.2.0 is on the [releases page](https://github.com/foonerd/just_oled/releases). The tap, the daemon, the faces, the colours and the drivers for every common controller are in; three modules have drawn them on the bench, a Waveshare 1.5" RGB OLED (SSD1351, SPI), a 2.42" OLED (SSD1309, over SPI and over I2C) and a Waveshare 2" IPS LCD (ST7789V, 320x240 landscape at 25 frames a second), and the rest are described from the data sheets until a module of each has been through it. [[Screens]] shows the pages; [[Wiring]] has the drawings; [[Settings]] has every choice.
 
 ## Start here
 
