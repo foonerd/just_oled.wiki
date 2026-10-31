@@ -65,6 +65,10 @@ A daemon that started on its own, after an update, a crash or a restart by hand,
 
 The daemon reads the player's time zone at start; a time zone changed in Volumio's settings is read at the next start of the service (`sudo systemctl restart just-oled`) or at the next boot.
 
+## A setting or a track change shows only after a stop
+
+Before 0.2.1, on an I2C module at the Pi's 100 kHz: a 128x64 frame takes some 95 ms on that bus, and the daemon took the plugin's commands only in the time a frame left over, which on a moving picture was none. Update the plugin. The bus is still the ceiling for the picture itself: 10 frames a second at 100 kHz, 25 at the 400 kHz the [I2C bus speed](Settings#connection) setting offers.
+
 ## Installing a newer version
 
 `volumio plugin install` refuses a plugin that is installed already ("Plugin just_oled already exists"). A newer zip goes in with `volumio plugin update`, from a fresh folder as the install did, the zip outside it:
