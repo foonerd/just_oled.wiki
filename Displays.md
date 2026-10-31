@@ -1,13 +1,13 @@
 # Displays
 
-Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module; *not yet driven* is catalogued but has no sequence in the binary yet, and the settings page does not offer it. The bench turns entries over one module at a time: the Waveshare 1.5" RGB OLED (SSD1351), a 2.42" SSD1309 over SPI and over I2C, and the Waveshare 2" IPS LCD (ST7789V) are in.
+Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module; *not yet driven* is catalogued but has no sequence in the binary yet, and the settings page does not offer it. The bench turns entries over one module at a time: the Waveshare 1.5" RGB OLED (SSD1351), a 2.42" SSD1309 over SPI and over I2C, the Waveshare 2" IPS LCD (ST7789V) and a 0.91" SSD1306 strip over I2C are in.
 
 The OLEDs come first, then the SPI TFT LCDs (ST7789, ST7735, ILI9341). A TFT has a backlight pin and turns in its controller, so *Orientation* offers quarter turns for it: a portrait 240x320 module shows the 320x240 landscape pages. Colour, 16 bits a pixel, like the SSD1351.
 
 | Panel | Controller | Pixels | Format | Bus | I2C address | Status | Modules |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `ssd1306_128x64` | SSD1306 | 128x64 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | 0.96" and 1.3" modules: Waveshare 0.96inch OLED (A)/(B), Adafruit 326 and 938, DFRobot DFR0486 and DFR0650, the generic four-pin I2C board; also the panel in most Pi cases (Argon, Pironman). |
-| `ssd1306_128x32` | SSD1306 | 128x32 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | 0.91" modules: Waveshare 0.91inch OLED Module, Adafruit 4440 and 661, SparkFun Qwiic 0.91", DFRobot DFR0647/0648, 52Pi and UCTRONICS rack panels. |
+| `ssd1306_128x32` | SSD1306 | 128x32 | 1 bpp | I2C, SPI | 0x3C, 0x3D | verified | 0.91" modules: Waveshare 0.91inch OLED Module, Adafruit 4440 and 661, SparkFun Qwiic 0.91", DFRobot DFR0647/0648, 52Pi and UCTRONICS rack panels. Verified on a generic 0.91" module over I2C at 0x3C. |
 | `ssd1306_64x48` | SSD1306 | 64x48 | 1 bpp | I2C, SPI | 0x3C, 0x3D | described | 0.66" modules: SparkFun Micro OLED, Grove OLED 0.66", the Wemos shield. A window of the 128x64 RAM, columns 32 to 95 and rows 16 to 63. |
 | `ssd1306_72x40` | SSD1306 | 72x40 | 1 bpp | I2C | 0x3C | described | 0.42" modules. A window of the 128x64 RAM with a column offset; the offset is proven on a module, not assumed. |
 | `ssd1306_64x32` | SSD1306 | 64x32 | 1 bpp | I2C | 0x3C | described | 0.49" modules such as Waveshare's (SSD1315): the first half of the 128x64 buffer. |
