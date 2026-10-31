@@ -21,9 +21,9 @@ A module whose Waveshare-style seven-pin header is set to I2C by its solder resi
 
 **I2C, custom** on the settings page takes another bus or address: bus 0 is the HAT EEPROM bus on GPIO 0 and 1 (pins 27 and 28), enabled with `dtparam=i2c_vc=on`; a bus number of 3 or more makes a software bus on any two GPIOs you name (`dtoverlay=i2c-gpio`), slower than the hardware bus. Both lines go into `/boot/userconfig.txt` when you save and take a restart.
 
-## SPI: seven wires, eight on a TFT
+## SPI: seven wires, and a TFT's backlight
 
-Two wirings are in common use, and both are on the settings page. They differ only in the two GPIOs for DC and RST. A TFT LCD adds a backlight pin, BL, on GPIO 18 (pin 12) in both.
+Two wirings are in common use, and both are on the settings page. They differ only in the two GPIOs for DC and RST. A TFT LCD has a backlight pin as well; where it goes depends on the board, as the next section says.
 
 | Module pin (as printed) | Role | **SPI, generic** (mpd_oled, luma) | **SPI, Waveshare** (the module pages) |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Two wirings are in common use, and both are on the settings page. They differ on
 | CS | chip select | CE0, GPIO 8, pin 24 | CE0, GPIO 8, pin 24 |
 | DC, D/C | data / command | **GPIO 24, pin 18** | **GPIO 25, pin 22** |
 | RST, RES | reset | **GPIO 25, pin 22** | **GPIO 27, pin 13** |
-| BL, LED (TFT only) | backlight | **GPIO 18, pin 12** | **GPIO 18, pin 12** |
+| BL, LED, BLK (TFT only) | backlight | see [the backlight](#a-tfts-backlight) | see [the backlight](#a-tfts-backlight) |
 
 **SPI, generic**, the pins as a seven-pin module from mpd_oled's or luma's world prints them:
 
@@ -48,7 +48,14 @@ A module wired from a Waveshare page needs **SPI, Waveshare**; a player coming f
 
 **SPI, Pimoroni HAT** is the wiring of the Pirate Audio HATs and the Display HAT Mini, which sit on the header and need no wires: CE1 (GPIO 7, pin 26), DC on GPIO 9 (pin 21), backlight on GPIO 13 (pin 33), no reset line. The Pirate Audio glasses are the `st7789_240x240` entry, the Display HAT Mini is `st7789_240x320`; both mount landscape, so *Orientation* is a quarter turn.
 
-A TFT's backlight follows the display: lit once the controller has started, dark in standby. A module whose BL pin is tied to 3.3 V on the board is always lit; set the backlight GPIO to -1 and the daemon leaves the line alone.
+## A TFT's backlight
+
+Two kinds of backlight pin exist, and the label does not say which. **A logic input** (Waveshare's BL, Pimoroni's and Adafruit's backlight pins): a transistor on the board switches the backlight, the pin takes a few microamps, and it goes to a GPIO; the daemon lights it once the controller has started and darkens it in standby. GPIO 18 (pin 12) in the generic and Waveshare wirings, GPIO 13 on the Pimoroni HATs; the *Backlight GPIO* setting names it. **The backlight itself** (BLK or LED on the bare 2.8" ILI9341 boards and many ST7735 modules): the pin feeds the backlight LEDs directly, wants some 100 mA, and goes to **3.3 V (pin 17 or pin 1)**, never to a GPIO. On such a board the backlight is always on, the *Backlight GPIO* setting does nothing (leave it, or set -1), and a backlight that blinks with every update means the pin is on a GPIO or left floating next to the clock: move it to 3.3 V.
+
+A bare 2.8" ILI9341 board prints GND VCC CLK MOSI RES DC BLK MISO and has no CS pin: the controller is always selected. Seven wires; MISO stays unconnected, since the daemon only writes:
+
+![SPI generic wiring for an 8-pin TFT board: GND pin 6, VCC pin 1, CLK pin 23, MOSI pin 19, RES pin 22 (GPIO 25), DC pin 18 (GPIO 24), BLK pin 17 (3.3 V), MISO not connected](images/wiring/spi_tft_8pin.png)
+
 
 SPI needs `dtparam=spi=on`; the installer writes it into `/boot/userconfig.txt` where it is missing and the plugin asks for the restart.
 

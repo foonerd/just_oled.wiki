@@ -1,6 +1,6 @@
 # Displays
 
-Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module; *not yet driven* is catalogued but has no sequence in the binary yet, and the settings page does not offer it. The bench turns entries over one module at a time: the Waveshare 1.5" RGB OLED (SSD1351), a 2.42" SSD1309 over SPI and over I2C, the Waveshare 2" IPS LCD (ST7789V), and a 0.91" SSD1306 strip, a 0.96" SSD1306 and a 1.3" SH1106 over I2C are in.
+Every panel the daemon knows, as `just-oled --list` prints it. The panel setting stores the first column. **Status** says what stands behind an entry: *verified* has drawn on a module in hand; *described* is transcribed from the controller's data sheet and reference drivers and awaits a module; *not yet driven* is catalogued but has no sequence in the binary yet, and the settings page does not offer it. The bench turns entries over one module at a time: the Waveshare 1.5" RGB OLED (SSD1351), a 2.42" SSD1309 over SPI and over I2C, the Waveshare 2" IPS LCD (ST7789V), a 0.91" SSD1306 strip, a 0.96" SSD1306 and a 1.3" SH1106 over I2C, and a bare 2.8" ILI9341 over SPI are in.
 
 The OLEDs come first, then the SPI TFT LCDs (ST7789, ST7735, ILI9341). A TFT has a backlight pin and turns in its controller, so *Orientation* offers quarter turns for it: a portrait 240x320 module shows the 320x240 landscape pages. Colour, 16 bits a pixel, like the SSD1351.
 
@@ -37,7 +37,7 @@ The OLEDs come first, then the SPI TFT LCDs (ST7789, ST7735, ILI9341). A TFT has
 | `st7789_170x320` | ST7789 | 170x320 | RGB565 | SPI |  | described | 1.9" IPS modules: Waveshare 1.9inch LCD Module, Adafruit 5394. Columns 35 to 204 of the RAM. |
 | `st7735_128x160` | ST7735 | 128x160 | RGB565 | SPI |  | described | 1.8" TFT modules: Waveshare 1.8inch LCD Module, Adafruit 358, the common red-tab boards. Colour order differs between boards; a swapped red and blue means the other order. |
 | `st7735_80x160` | ST7735 | 80x160 | RGB565 | SPI |  | described | 0.96" IPS modules: Waveshare 0.96inch LCD Module, Adafruit 3533. Columns 26 to 105 of the RAM, picture inverted as these glasses need. |
-| `ili9341_240x320` | ILI9341 | 240x320 | RGB565 | SPI |  | described | 2.2" to 3.2" TFT modules: Waveshare 2.4inch LCD Module, Adafruit 1770 and 1743, the common 2.8" boards with a touch panel. The whole 240x320 RAM. |
+| `ili9341_240x320` | ILI9341 | 240x320 | RGB565 | SPI |  | verified | 2.2" to 3.2" TFT modules: Waveshare 2.4inch LCD Module, Adafruit 1770 and 1743, the common 2.8" boards with a touch panel. The whole 240x320 RAM, scanned the other way round from the ST7789. Verified on a bare 2.8" board (GND VCC CLK MOSI RES DC BLK MISO, no CS; BLK to 3.3 V). |
 
 ## Telling them apart
 
