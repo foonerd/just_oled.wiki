@@ -53,6 +53,10 @@ ls /dev/shm/justoled.*                         # the ring, while music plays
 
 A ring that exists while the bars stand still is a daemon problem: `sudo journalctl -u just-oled -b`.
 
+## The lowest bars are dark on a high-rate stream
+
+Before 0.2.3, on 176.4 kHz and higher: the analyser's FFT window did not follow the sample rate, so its bins were too coarse for the lowest bands and three (at 192 kHz) or six (at 384 kHz) bars at the bass end stayed dark while the stream played. Update the plugin. DSD and DoP were never affected; they are measured by density, not by the FFT.
+
 ## The level is not where expected
 
 The tap measures the stream the player hands to the output chain, before Volumio's software volume where that is in use, so the bars follow the recording's level, not the volume knob. With a hardware mixer there is no difference.
