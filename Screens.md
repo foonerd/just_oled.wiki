@@ -43,7 +43,7 @@ The 2.42" to 3.12" wide panels (SSD1322, SSD1362, SH1122): forty bars beside the
 
 ## 128 x 128, colour
 
-The 1.5" square colour module (SSD1351), and the 1.5" greyscale and 1.12" monochrome squares (SSD1327, SH1107) in their own levels: the meter across the top, the rows stacked under it, the standby clock pixel-doubled (the 64-pixel digits do not fit 128 across).
+The 1.5" square colour module (SSD1351), and the 1.5" greyscale and 1.12" monochrome squares (SSD1327, SH1107) in their own levels: the meter across the top, the rows stacked under it, the standby clock in 48-pixel figures (the 64-pixel ones do not fit 128 across).
 
 ![The faces on a 128x128 colour panel](images/screens/128x128-rgb-faces-sheet.png)
 

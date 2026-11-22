@@ -27,9 +27,9 @@ What the display shows while nothing plays, and when it goes dark.
 | --- | --- | --- |
 | Pause goes to standby | on | Volumio's play button pauses rather than stops, so a paused player is the usual resting state. On, a pause is treated as a stop after the seconds below: the standby screen, then dark after the minutes below, counted from the pause. Off, the pause message (or the still face, with the messages off) stays until the player stops or plays. |
 | Standby after a pause (seconds) | 0 to 3600, default 0 | 0 shows standby the moment the player pauses; a few seconds show the *While paused* message first. Playing again brings the face back at once. |
-| While stopped, show | Time and date (default); Nothing: the display goes dark | With the time and date, a strip (128x32) shows the time alone; taller panels show the address and the connection along the top, the time as large as the panel allows, the date beneath. |
+| While stopped, show | Time and date (default); Nothing: the display goes dark | With the time and date, a strip (128x32) shows the time alone, 24 of its 32 rows tall; taller panels show the address and the connection along the top, the time as large as the rows under them and the panel's width allow (34 of the 64 rows on a 128x64 panel), the date beneath. |
 | Display off after (minutes) | 0 to 1440, default 30 | Minutes of standby before the display switches off; 0 keeps the clock on. The display comes back the moment something plays. |
-| Clock format | `20:45` (default), `20:45:07`, `08:45 pm`, `8:45 pm`, `08:45:07 pm` | The same choices as lcd1602-vumeter. The player's time zone (Settings, System). |
+| Clock format | `20:45` (default), `20:45:07`, `08:45 pm`, `8:45 pm`, `08:45:07 pm` | The same choices as lcd1602-vumeter. The player's time zone (Settings, System). Hours and minutes alone give the largest clock: seconds or am and pm make the time wider, and a panel 128 pixels across draws it a size smaller. |
 | Date format | `Tue 13 Oct` (default), `Tuesday 13 October`, `Tue 13 Oct 2026`, `13.10.2026`, `13/10/2026`, `10/13/2026`, `2026-10-13`, `Tue 13.10.`, `Tuesday` | The names are English on the panel. |
 | Show the player's address | on | The IP address in the corner of the standby screen, handy for reaching the player. |
 
