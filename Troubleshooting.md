@@ -40,7 +40,8 @@ The test picture is made so one look says what is off: a one-pixel frame all rou
 | The whole TFT blinks or dims with every update | The backlight pin is the backlight itself and sits on a GPIO, or on CE0 by way of a seven-pin drawing, or floats next to the clock. Move it to 3.3 V (pin 17 or 1); the [Wiring](Wiring#a-tfts-backlight) page says which boards have which kind of pin. |
 | A TFT shows the picture mirrored | The glass scans the other way from the entry's controller: an ILI9341 driven before 0.2.2, or a board of another controller sold under this name; say so on the issues page with the module's name. |
 | A TFT shows the picture with a band of noise along one edge, or the frame is short on one side | The entry's window is another glass's of the same controller: a 240x240 or 135x240 entry on a 240x320 glass, or the other way round. Choose the entry of the printed pixel size. |
-| A TFT shows a photographic negative: dark frame on a light ground | The glass wants the inversion the other way; say so on the issues page with the module's name. |
+| A TFT shows a photographic negative: dark frame on a light ground | The glass wants the inversion the other way from its entry: turn on *Invert colours* in the [Connection](Settings#connection) section (0.2.5 and later). An entry is made for one kind of glass; an ST7789 on a glass that is not IPS, as on the 2.4" touch boards sold with that controller, is the other kind. |
+| A TFT's colours are wrong while black and white are right: the test picture's bars read blue, green, red | The glass wires red and blue the other way from its entry: turn on *Swap red and blue* (0.2.5 and later). On a negative the bars read cyan, magenta, yellow; set *Invert colours* first. |
 | A TFT is landscape when it should be portrait, or the other way | Orientation: 90 and 270 are the quarter turns, in the controller; try the other quarter when the picture is upside down. |
 
 ## The bars do not move
